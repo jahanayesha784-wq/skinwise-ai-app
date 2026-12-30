@@ -39,5 +39,5 @@ streamlit run app.py
 
 1. Push the repository to GitHub (ensure `.env` and `database/*.db` remain ignored via `.gitignore`, while `models/computer_vision/acne_observer.pt` and `models/recommendation/*` are included).
 2. In Streamlit Community Cloud, create a new app pointing to `app.py` with **Python 3.11**.
-3. `requirements.txt` pins lean runtime packages + CPU-only PyTorch (`torch==2.6.0+cpu`), and `packages.txt` provides Linux system libraries (`libgl1`, `libglib2.0-0`) for OpenCV so cloud builds stay well inside the `1 GB` limit.
+3. `requirements.txt` pins lean runtime packages + CPU-only PyTorch (`torch==2.6.0+cpu`), and `opencv-python-headless` avoids OS-level GUI library dependencies so cloud builds stay well inside the `1 GB` limit.
 4. **Secrets & Persistent Database:** Add `SKINWISE_SECRET_KEY` and (recommended for production persistence across container restarts) a managed PostgreSQL `SKINWISE_DATABASE_URL` in Streamlit App Secrets. Without `SKINWISE_DATABASE_URL`, the app initializes a fresh local SQLite database automatically on startup.
